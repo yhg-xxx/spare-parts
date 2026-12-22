@@ -599,7 +599,7 @@ const submitAddDaily = async () => {
       ...addDailyForm.value,
     }
 
-    await axios.post('http://localhost:8080/inventory',  formData, {
+    await axios.post('http://localhost:9999/inventory',  formData, {
       withCredentials: true
     })
     console.log(addDailyForm.value)
@@ -631,7 +631,7 @@ const deleteDaily = async (inventoryId) => {
 
     // 用户确认后执行删除
     const response = await axios.delete(
-        `http://localhost:8080/inventory/${inventoryId}`,
+        `http://localhost:9999/inventory/${inventoryId}`,
         { withCredentials: true }
     )
 
@@ -651,7 +651,7 @@ const deleteDaily = async (inventoryId) => {
 }
 // 提交修改表单
 const submitEditDaily = async () => {
-  const response = await axios.put(`http://localhost:8080/inventory/${editDailyForm.value.inventoryId}`, editDailyForm.value);
+  const response = await axios.put(`http://localhost:9999/inventory/${editDailyForm.value.inventoryId}`, editDailyForm.value);
   if (response.data === 1)
     ElMessage.success('修改成功！');
   else {

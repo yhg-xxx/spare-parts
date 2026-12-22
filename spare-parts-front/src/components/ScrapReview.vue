@@ -125,7 +125,7 @@ import {ref, reactive, computed, watch, onMounted} from 'vue'
 import axios from 'axios'
 import {ElMessage} from "element-plus";
 
-const apiUrl = 'http://localhost:8080/scrapRecord/scrap-records'
+const apiUrl = 'http://localhost:9999/scrapRecord/scrap-records'
 // 获取当前登录用户信息
 const getCurrentUser = () => {
   try {
@@ -242,7 +242,7 @@ const handleSubmit = async () => {
     // 2. 如果审核通过为"已报废"，更新备件状态
     if (currentRecord.value.partStatus === '已报废') {
       // 2.1 通过SN码查询备件信息
-      const sparePartRes = await axios.get(`http://localhost:8080/spare_part/bySn/${currentRecord.value.sn}`)
+      const sparePartRes = await axios.get(`http://localhost:9999/spare_part/bySn/${currentRecord.value.sn}`)
 
       if (!sparePartRes.data) {
         throw new Error('未找到对应备件')
@@ -255,7 +255,7 @@ const handleSubmit = async () => {
       }
 
       // 2.3 调用现有更新接口
-      await axios.put(`http://localhost:8080/spare_part/${sparePartRes.data.partId}`, updatedPart)
+      await axios.put(`http://localhost:9999/spare_part/${sparePartRes.data.partId}`, updatedPart)
     }
 
     ElMessage.success('审核提交成功')

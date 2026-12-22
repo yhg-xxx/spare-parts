@@ -407,7 +407,7 @@ const getDailyList = async () => {
       params.endTime = queryParams.dateRange[1];
     }
 
-    const res = await axios.get("http://localhost:8080/api/inbound-records/with-purchase", {
+    const res = await axios.get("http://localhost:9999/api/inbound-records/with-purchase", {
       params,
       withCredentials: true
     });
@@ -424,7 +424,7 @@ const handleRowClick = async (row) => {
   try {
     loadingDetail.value = true;
     const res = await axios.get(
-        `http://localhost:8080/api/inbound-records/${row.inboundRecord.inboundId}/with-purchase`
+        `http://localhost:9999/api/inbound-records/${row.inboundRecord.inboundId}/with-purchase`
     );
     detailData.value = res.data;
     detailDialogVisible.value = true;
@@ -446,7 +446,7 @@ const openAddDailyDialog = async () => {
     Object.assign(addForm, initialAddForm);
     // 清空SN预览
     snPreview.value = [];
-    const res = await axios.get("http://localhost:8080/purchase_order/s");
+    const res = await axios.get("http://localhost:9999/purchase_order/s");
     purchaseOrders.value = res.data || [];
     addDialogVisible.value = true;
   } catch (error) {
@@ -522,7 +522,7 @@ const clearSearch = () => {
 const downloadTemplate = () => {
   try {
     // 直接通过浏览器下载
-    const url = `http://localhost:8080/files/download/1745724628279_%E5%A4%87%E4%BB%B6%E5%85%A5%E5%BA%93%E6%A8%A1%E7%89%88.xlsx`
+    const url = `http://localhost:9999/files/download/1745724628279_%E5%A4%87%E4%BB%B6%E5%85%A5%E5%BA%93%E6%A8%A1%E7%89%88.xlsx`
     window.open(url, '_blank')
   } catch (error) {
     ElMessage.error('模板下载失败: ' + error.message)
@@ -544,7 +544,7 @@ const getStatusTag = (status) => {
 };
 // 添加导入相关状态
 const importDialogVisible = ref(false);
-const uploadUrl = ref('http://localhost:8080/api/inbound-records/import');
+const uploadUrl = ref('http://localhost:9999/api/inbound-records/import');
 
 // 打开导入对话框
 const openImportDialog = () => {

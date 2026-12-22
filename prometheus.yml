@@ -22,7 +22,7 @@ scrape_configs:
   - job_name: "spare-parts-back"
     metrics_path: "/actuator/prometheus"
     static_configs:
-      - targets: ["localhost:8080"]
+      - targets: ["localhost:9999"]
         labels:
           app: "spare-parts-back"
           env: "development"

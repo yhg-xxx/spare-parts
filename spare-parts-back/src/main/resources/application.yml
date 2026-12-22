@@ -1,9 +1,11 @@
 spring:
+  config:
+    import: optional:file:./application-local.yml,optional:file:./spare-parts-back/application-local.yml
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://localhost:3306/parts2
-    username: root
-    password: 123456
+    username: ${SPRING_DATASOURCE_USERNAME:root}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
 
   jpa:
     database-platform: org.hibernate.dialect.MySQL8InnoDBDialect
@@ -43,10 +45,10 @@ app:
     path: ${UPLOAD_DIR:./uploads}
 
 server:
-  port: 8080
+  port: 9999
 
 amap:
-  api-key: c0303816cca97cc7d7e7e2cb4da780af
+  api-key: ${AMAP_API_KEY:}
   geocode-url: https://restapi.amap.com/v3/geocode/regeo
 
 management:

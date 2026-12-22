@@ -107,7 +107,7 @@ public class ScrapRecordService {
 
         HttpEntity<MultiValueMap<String, Object>> requestEntity = new HttpEntity<>(body, headers);
         ResponseEntity<Map> response = restTemplate.postForEntity(
-                "http://localhost:8080/files/upload",
+                "http://localhost:9999/files/upload",
                 requestEntity,
                 Map.class
         );

@@ -240,7 +240,7 @@ import { ElMessage, ElMessageBox } from "element-plus";
 import axios from "axios";
 import router from "@/router.js";
 import {Check, Plus, Upload} from "@element-plus/icons-vue";
-const importUrl = ref('http://localhost:8080/api/transfer/import') // 后端接口地址
+const importUrl = ref('http://localhost:9999/api/transfer/import') // 后端接口地址
 const currentUser = ref({});
 const transferList = ref([]);
 const addTransferDialogVisible = ref(false);
@@ -313,7 +313,7 @@ onMounted(async () => {
 // 获取仓库列表
 const fetchWarehouseList = async () => {
   try {
-    const res = await axios.get("http://localhost:8080/warehouse/x");
+    const res = await axios.get("http://localhost:9999/warehouse/x");
     warehouseList.value = res.data;
   } catch (error) {
     ElMessage.error('获取仓库列表失败: ' + error.message);
@@ -324,7 +324,7 @@ const fetchWarehouseList = async () => {
 // 修改后的获取备件列表方法
 const fetchPartList = async () => {
   try {
-    const res = await axios.get("http://localhost:8080/spare_part/x");
+    const res = await axios.get("http://localhost:9999/spare_part/x");
     const data = res.data.content || res.data;
 
     // 使用Map实现去重（保留第一个出现的记录）
@@ -341,7 +341,7 @@ const fetchPartList = async () => {
 const importDialogVisible = ref(false)
 // 下载模板
 const downloadTemplate = () => {
-  window.location.href = 'http://localhost:8080/files/download/1745809622545_%E5%A4%87%E4%BB%B6%E8%B0%83%E6%8B%A8%E6%A8%A1%E7%89%88.xlsx';
+  window.location.href = 'http://localhost:9999/files/download/1745809622545_%E5%A4%87%E4%BB%B6%E8%B0%83%E6%8B%A8%E6%A8%A1%E7%89%88.xlsx';
 }
 // 修改导入按钮点击事件（替换原有el-upload）
 const openImportDialog = () => {
@@ -379,7 +379,7 @@ const fetchSnListForAddForm = async () => {
 
   try {
     const res = await axios.get(
-        `http://localhost:8080/spare_part/sn?locationName=${addTransferForm.value.fromLocationName}&partName=${addTransferForm.value.partName}`
+        `http://localhost:9999/spare_part/sn?locationName=${addTransferForm.value.fromLocationName}&partName=${addTransferForm.value.partName}`
     );
     snList.value = res.data;
     addTransferForm.value.sn = ''; // 重置SN号选择
@@ -398,7 +398,7 @@ const fetchSnListForBatchForm = async (row) => {
 
   try {
     const res = await axios.get(
-        `http://localhost:8080/spare_part/sn?locationName=${batchTransferForm.value.fromLocationName}&partName=${row.partName}`
+        `http://localhost:9999/spare_part/sn?locationName=${batchTransferForm.value.fromLocationName}&partName=${row.partName}`
     );
     row.snOptions = res.data;
     row.sn = ''; // 重置SN号选择
@@ -460,7 +460,7 @@ const removePartItem = (index) => {
 // 获取调拨记录列表
 const getTransferList = async () => {
   try {
-    const res = await axios.get("http://localhost:8080/api/transfer");
+    const res = await axios.get("http://localhost:9999/api/transfer");
     transferList.value = res.data;
   } catch (error) {
     ElMessage.error('获取调拨记录失败: ' + error.message);
@@ -475,7 +475,7 @@ const submitAddTransfer = async () => {
       applicantId: currentUser.value.user_id,
     };
 
-    await axios.post('http://localhost:8080/api/transfer', formData);
+    await axios.post('http://localhost:9999/api/transfer', formData);
     await getTransferList();
     ElMessage.success('调拨记录新增成功！');
     addTransferDialogVisible.value = false;
@@ -514,7 +514,7 @@ const submitBatchTransfer = async () => {
       status: '待审核'
     }));
 
-    const res = await axios.post('http://localhost:8080/api/transfer/batch', transfers);
+    const res = await axios.post('http://localhost:9999/api/transfer/batch', transfers);
     await getTransferList();
     ElMessage.success(`成功提交${transfers.length}条调拨申请！`);
     batchTransferDialogVisible.value = false;

@@ -51,7 +51,7 @@ public class FileUploadController {
             String encodedFileName = URLUtil.encode(storedFilename);
             result.put("code", 200);
             result.put("msg", "success");
-            result.put("url", "http://localhost:8080/files/download/" + encodedFileName);
+            result.put("url", "http://localhost:9999/files/download/" + encodedFileName);
             return ResponseEntity.ok(result);
 
         } catch (IOException e) {
@@ -103,7 +103,7 @@ public class FileUploadController {
             System.err.println(fileName + "--文件上传失败");
         }
 
-        String http = "http://localhost:8080/files/download/";
+        String http = "http://localhost:9999/files/download/";
         Map<String, Object> resMap = new HashMap<>();
 
         // 构建返回参数（需根据实际工具类调整）

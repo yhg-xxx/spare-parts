@@ -156,7 +156,7 @@ const clearEditDailyForm = () => {
 //显示数据
 const getDailyList = async () => {
   try {
-    const res = await axios.get("http://localhost:8080/warehouse/x", {
+    const res = await axios.get("http://localhost:9999/warehouse/x", {
       withCredentials: true
     });
     dailyList.value = res.data.list || res.data;
@@ -177,7 +177,7 @@ const submitAddDaily = async () => {
       created_at: new Date().toISOString()
     }
 
-    await axios.post('http://localhost:8080/warehouse',  formData, {
+    await axios.post('http://localhost:9999/warehouse',  formData, {
       withCredentials: true
     })
     console.log(addDailyForm.value)
@@ -193,7 +193,7 @@ const submitAddDaily = async () => {
 
 const deleteDaily = async (location_id) => {
   try {
-    const response = await axios.delete(`http://localhost:8080/warehouse/${location_id}`);
+    const response = await axios.delete(`http://localhost:9999/warehouse/${location_id}`);
     if (response.data === 1) {
       await getDailyList()
       ElMessage.success('删除成功！');
@@ -209,7 +209,7 @@ const deleteDaily = async (location_id) => {
 
 // 提交修改表单
 const submitEditDaily = async () => {
-  const response = await axios.put(`http://localhost:8080/warehouse/${editDailyForm.value.location_id}`, editDailyForm.value);
+  const response = await axios.put(`http://localhost:9999/warehouse/${editDailyForm.value.location_id}`, editDailyForm.value);
   if (response.data === 1)
     ElMessage.success('修改成功！');
   else {

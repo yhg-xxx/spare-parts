@@ -136,7 +136,7 @@ const tableData = ref([])
 
 // 创建axios实例
 const request = axios.create({
-  baseURL: 'http://localhost:8080/api',
+  baseURL: 'http://localhost:9999/api',
   timeout: 10000
 })
 

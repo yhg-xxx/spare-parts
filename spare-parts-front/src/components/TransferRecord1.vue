@@ -108,7 +108,7 @@ onMounted(async () => {
 // 获取调拨记录列表
 const getTransferList = async () => {
   try {
-    const res = await axios.get("http://localhost:8080/api/transfer", {
+    const res = await axios.get("http://localhost:9999/api/transfer", {
       withCredentials: true
     });
     transferList.value = res.data.list || res.data;
@@ -165,7 +165,7 @@ const handleBatchReject = () => {
 const batchApproveTransfers = async () => {
   try {
     const promises = selectedTransfers.value.map(transfer =>
-        axios.put(`http://localhost:8080/api/transfer/${transfer.transferId}/approve`, {}, {
+        axios.put(`http://localhost:9999/api/transfer/${transfer.transferId}/approve`, {}, {
           withCredentials: true
         })
     );
@@ -183,7 +183,7 @@ const batchApproveTransfers = async () => {
 const batchRejectTransfers = async () => {
   try {
     const promises = selectedTransfers.value.map(transfer =>
-        axios.put(`http://localhost:8080/api/transfer/${transfer.transferId}/reject`, {}, {
+        axios.put(`http://localhost:9999/api/transfer/${transfer.transferId}/reject`, {}, {
           withCredentials: true
         })
     );
@@ -259,7 +259,7 @@ const handleReject = (transferId) => {
 // 批准调拨申请
 const approveTransfer = async (transferId) => {
   try {
-    await axios.put(`http://localhost:8080/api/transfer/${transferId}/approve`, {}, {
+    await axios.put(`http://localhost:9999/api/transfer/${transferId}/approve`, {}, {
       withCredentials: true
     });
     ElMessage.success('调拨申请已批准');
@@ -272,7 +272,7 @@ const approveTransfer = async (transferId) => {
 // 驳回调拨申请
 const rejectTransfer = async (transferId) => {
   try {
-    await axios.put(`http://localhost:8080/api/transfer/${transferId}/reject`, {}, {
+    await axios.put(`http://localhost:9999/api/transfer/${transferId}/reject`, {}, {
       withCredentials: true
     });
     ElMessage.success('调拨申请已驳回');

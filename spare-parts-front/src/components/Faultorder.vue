@@ -385,7 +385,7 @@ const currentAcceptOrder = ref(null)
 /* 响应式状态 - 文件上传 */
 const uploadMode = ref('upload')
 const uploadedImage = ref('')
-const uploadAction = ref('http://localhost:8080/files/upload')
+const uploadAction = ref('http://localhost:9999/files/upload')
 const uploadHeaders = ref({
   'Authorization': `Bearer ${localStorage.getItem('token')}`
 })
@@ -410,7 +410,7 @@ const disposalTypes = ref([
 
 /* 实例对象 */
 const request = axios.create({
-  baseURL: 'http://localhost:8080',
+  baseURL: 'http://localhost:9999',
   timeout: 10000
 })
 

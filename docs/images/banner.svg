@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="292" viewBox="0 0 1200 292">
+<defs>
+ <linearGradient id="bg" x2="1" y2=".4"><stop stop-color="#081529"/><stop offset="1" stop-color="#103858"/></linearGradient>
+ <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#71cfee" stroke-opacity=".12"/></pattern>
+ <g id="box" stroke="#73e9fa" stroke-width="2" stroke-linejoin="round">
+ <path fill="#206699" d="M0 0l74 38v76L0 76Z"/><path fill="#0a3254" d="M74 38l74-38v76l-74 38Z"/><path fill="#31b5cd" d="M0 0l74-38 74 38-74 38Z"/>
+ <path d="M24 36l25 13M24 46l16 8M112 19v26" stroke="#bcffff" stroke-width="4"/></g>
+</defs>
+<rect width="1200" height="292" rx="20" fill="url(#bg)"/><rect width="1200" height="292" rx="20" fill="url(#grid)"/>
+<g font-family="Segoe UI,Microsoft YaHei,sans-serif">
+<text x="65" y="71" fill="#68e6ed" font-size="18" letter-spacing="5">SPARE PARTS  /  MANAGEMENT</text>
+<text x="60" y="158" fill="#f4fbff" font-weight="700" font-size="59">备件全生命周期管理系统</text>
+<path d="M65 218h42" stroke="#49e0cd" stroke-width="4"/>
+<text x="125" y="226" fill="#b6d7ee" font-size="23" letter-spacing="3">采购入库　·　库存预警　·　维修追溯</text>
+</g>
+<path d="M744 211l210-108 211 108-211 108Z" fill="none" stroke="#5cdedc" stroke-dasharray="5 6"/>
+<use href="#box" x="800" y="142"/><use href="#box" x="960" y="142"/><use href="#box" x="880" y="60"/>
+</svg>

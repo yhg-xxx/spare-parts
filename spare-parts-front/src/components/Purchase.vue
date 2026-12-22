@@ -251,7 +251,7 @@ const showAddButton = computed(() =>
     currentUser.value.role === '库管员'
 );
 /* 常量定义 */
-const API_BASE = 'http://localhost:8080/purchase_order'
+const API_BASE = 'http://localhost:9999/purchase_order'
 const STATUS_FLOW = [
   '待上会',     // 初始状态
   '待招标',     // 第一步

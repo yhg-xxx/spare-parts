@@ -13,7 +13,7 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: 'http://localhost:8080', // 确保与后端实际路径匹配
+        target: 'http://localhost:9999', // 确保与后端实际路径匹配
         changeOrigin: true
         // 无需 rewrite，保留 /api 前缀
       }
