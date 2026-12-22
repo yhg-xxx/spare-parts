@@ -4,8 +4,8 @@ import com.example.dao.FaultOrderRepository;
 import com.example.dao.Spare_partRepository;
 import com.example.entity.FaultOrder;
 import com.example.entity.Spare_part;
+import jakarta.annotation.Resource;
 import jakarta.transaction.Transactional;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -23,9 +23,9 @@ import java.util.Optional;
 @RequestMapping("/api/fault-orders")
 public class FaultOrderController {
 
-    @Autowired
+    @Resource
     private Spare_partRepository sparePartRepository;
-    @Autowired
+    @Resource
     private FaultOrderRepository faultOrderRepository;
 
     // 查询所有故障工单

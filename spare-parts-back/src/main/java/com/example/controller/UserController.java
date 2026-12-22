@@ -16,9 +16,6 @@ public class UserController {
     private UserRepository userRepository;
     @PostMapping("/login")
     public User login(@RequestBody User user) {
-        System.out.println(123123);
-        System.out.println(user.getName());
-        System.out.println(user.getPassword());
         return userRepository.findByNameAndPassword(user.getName(), user.getPassword());
     }
     // 新增用户

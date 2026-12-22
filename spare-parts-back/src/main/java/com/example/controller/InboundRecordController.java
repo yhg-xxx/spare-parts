@@ -1,21 +1,19 @@
 package com.example.controller;
 
 import com.example.dao.InboundRecordRepository;
-import com.example.dao.Purchase_orderRepository;
 import com.example.dto.InboundBatchCreateRequest;
 import com.example.dto.InboundWithPurchaseDTO;
 import com.example.dto.ResultDTO;
 import com.example.entity.InboundRecord;
 
 import com.example.service.InboundRecordService;
+import jakarta.annotation.Resource;
 import jakarta.validation.Valid;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 
@@ -24,10 +22,10 @@ import java.util.Map;
 public class InboundRecordController {
 
     private final InboundRecordService service;
-    @Autowired
+
+    @Resource
     private InboundRecordRepository inboundRecordRepository;
-    @Autowired
-    private Purchase_orderRepository purchaseOrderRepository;
+
     public InboundRecordController(InboundRecordService service) {
         this.service = service;
     }

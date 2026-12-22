@@ -1,5 +1,6 @@
 package com.example.controller;
 
+import com.example.annotation.LogExecutionTime;
 import com.example.dao.*;
 import com.example.dto.SparePartWithWarehouseDTO;
 import com.example.entity.*;
@@ -159,6 +160,7 @@ public class Spare_partController {
         }
     }
     @GetMapping("/lifecycle/{sn}")
+    @LogExecutionTime("备件生命周期查询")
     public ResponseEntity<Map<String, Object>> getLifecycleInfo(@PathVariable String sn) {
         Map<String, Object> result = new LinkedHashMap<>();
 
